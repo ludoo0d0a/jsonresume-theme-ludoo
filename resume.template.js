@@ -1,11 +1,11 @@
-<!DOCTYPE html>
-<html lang="{{lang}}">
+export default `<!DOCTYPE html>
+<html lang="{{resume.lang}}">
   <head>
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
     <meta charset="utf-8"/>
     <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1"/>
     <meta name="viewport" content="width=device-width, initial-scale=1"/>
-    <title>{{titles.maintitle}}{{basics.name}}</title>
+    <title>{{resume.titles.maintitle}}{{resume.basics.name}}</title>
     <link href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css" rel="stylesheet"/>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.14.0/css/all.min.css" rel="stylesheet"/>
     <style type="text/css">
@@ -21,31 +21,31 @@
         <div class="col-xs-12">
           <div id="photo-header" class="text-center">
             <!-- PHOTO (AVATAR) -->
-            {{#photo}}
+            {{#resume.photo}}
             <div id="photo">
-              <img src="{{photo}}" alt="avatar"/>
+              <img src="{{resume.photo}}" alt="avatar"/>
             </div>
-            {{/photo}}
-            <div id="text-header" {{^photo}}style="margin-top: 90px;"{{/photo}}>
-              <h1>{{basics.name}}<br/>{{#basics.label}}<span>{{basics.label}}</span>{{/basics.label}}</h1>
+            {{/resume.photo}}
+            <div id="text-header" {{^resume.photo}}style="margin-top: 90px;"{{/resume.photo}}>
+              <h1>{{resume.basics.name}}<br/>{{#resume.basics.label}}<span>{{resume.basics.label}}</span>{{/resume.basics.label}}</h1>
             </div>
           </div>
         </div>
       </div>
       <div class="row">
         <div class="col-xs-12 col-sm-7">
-          {{#basics.summary}}
+          {{#resume.basics.summary}}
           <!-- ABOUT ME -->
           <div class="box me">
-            <h2><i class="fas fa-user ico"></i> {{titles.about}}</h2>
-            <p>{{{basics.summary}}}</p>
+            <h2><i class="fas fa-user ico"></i> {{resume.titles.about}}</h2>
+            <p>{{{resume.basics.summary}}}</p>
           </div>
-          {{/basics.summary}}
-          {{#workBool}}
+          {{/resume.basics.summary}}
+          {{#resume.workBool}}
           <!-- WORK EXPERIENCE -->
           <div class="box work">
-            <h2><i class= "fas fa-suitcase ico"></i> {{titles.work}}</h2>
-            {{#work}}
+            <h2><i class= "fas fa-suitcase ico"></i> {{resume.titles.work}}</h2>
+            {{#resume.work}}
               <div class="job clearfix">
                 <div class="row">
                   <div class="details">
@@ -79,15 +79,15 @@
                   </div>
                 </div>
               </div>
-            {{/work}}
+            {{/resume.work}}
           </div>
-          {{/workBool}}
-          {{#awardsBool}}
+          {{/resume.workBool}}
+          {{#resume.awardsBool}}
           <!-- AWARDS -->
           <div class="box awards">
-            <h2><i class="fas fa-certificate ico"></i> {{titles.awards}}</h2>
+            <h2><i class="fas fa-certificate ico"></i> {{resume.titles.awards}}</h2>
             <ul id="awards" class="clearfix">
-              {{#awards}}
+              {{#resume.awards}}
               <li>
                 <div class="year pull-left">{{dateText}}</div>
                 <div class="description pull-right">
@@ -96,15 +96,15 @@
                   <p>{{summary}}</p>
                 </div>
               </li>
-              {{/awards}}
+              {{/resume.awards}}
             </ul>
           </div>
-          {{/awardsBool}}
-          {{#volunteerBool}}
+          {{/resume.awardsBool}}
+          {{#resume.volunteerBool}}
           <!-- VOLUNTEER -->
           <div class="box volunteer ">
-            <h2><i class= "fas fa-users ico"></i> {{titles.volunteer}}</h2>
-            {{#volunteer}}
+            <h2><i class= "fas fa-users ico"></i> {{resume.titles.volunteer}}</h2>
+            {{#resume.volunteer}}
               <div class="job clearfix">
                 <div class="row">
                   <div class="details">
@@ -123,7 +123,7 @@
                     <div class="description">
                       {{summary}}
                       {{#boolHighlights}}
-                      <div class="highlights">{{title.highlights}}</div>
+                      <div class="highlights">{{resume.titles.highlights}}</div>
                       <ul class="list-group">
 <!--                      <ul class="col-sm-offset-1 col-sm-12 clearfix">-->
                         {{#highlights}}
@@ -136,15 +136,15 @@
                   </div>
                 </div>
               </div>
-            {{/volunteer}}
+            {{/resume.volunteer}}
           </div>
-          {{/volunteerBool}}
-          {{#projectsBool}}
+          {{/resume.volunteerBool}}
+          {{#resume.projectsBool}}
           <!-- PROJECTS -->
           <div class="box projects">
-            <h2><i class= "fas fa-code-branch ico"></i> {{titles.projects}}</h2>
+            <h2><i class= "fas fa-code-branch ico"></i> {{resume.titles.projects}}</h2>
             <ul class="list-group">
-              {{#projects}}
+              {{#resume.projects}}
               <li class="list-group-item">
                 <span style="font-weight:bold">
                   {{#url}}
@@ -153,71 +153,71 @@
                   {{^url}}{{name}}{{/url}}
                 </span>: {{description}}
               </li>
-              {{/projects}}
+              {{/resume.projects}}
             </ul>
           </div>
-          {{/projectsBool}}
+          {{/resume.projectsBool}}
         </div>
         <div class="col-xs-12 col-sm-5">
           <!-- CONTACT -->
           <div class="box contact clearfix">
-            <h2><i class="fas fa-address-book ico"></i> {{titles.contact}}</h2>
-            {{#basics.location}}
+            <h2><i class="fas fa-address-book ico"></i> {{resume.titles.contact}}</h2>
+            {{#resume.basics.location}}
             <div class="contact-item location">
               <div class="icon pull-left text-center"><span class="fas fa-map-marker fa-fw"></span></div>
-              {{#basics.location.address}}<div class="title pull-right">{{basics.location.address}}</div>{{/basics.location.address}}
-              <div class="title {{^basics.location.address}}only {{/basics.location.address}} pull-right">{{basics.location.city}}{{#basics.location.region}}, {{basics.location.region}}{{/basics.location.region}}{{#basics.location.postalCode}} {{basics.location.postalCode}}{{/basics.location.postalCode}}{{#basics.location.countryCode}} {{basics.location.countryCode}}{{/basics.location.countryCode}}</div>
+              {{#resume.basics.location.address}}<div class="title pull-right">{{resume.basics.location.address}}</div>{{/resume.basics.location.address}}
+              <div class="title {{^resume.basics.location.address}}only {{/resume.basics.location.address}} pull-right">{{resume.basics.location.city}}{{#resume.basics.location.region}}, {{resume.basics.location.region}}{{/resume.basics.location.region}}{{#resume.basics.location.postalCode}} {{resume.basics.location.postalCode}}{{/resume.basics.location.postalCode}}{{#resume.basics.location.countryCode}} {{resume.basics.location.countryCode}}{{/resume.basics.location.countryCode}}</div>
             </div>
-            {{/basics.location}}
-            {{#basics.phone}}
+            {{/resume.basics.location}}
+            {{#resume.basics.phone}}
             <div class="contact-item phone">
               <div class="icon pull-left text-center"><span class="fas fa-phone fa-fw"></span></div>
-              <div class="title only pull-right">{{basics.phone}}</div>
+              <div class="title only pull-right">{{resume.basics.phone}}</div>
             </div>
-            {{/basics.phone}}
-            {{#basics.email}}
+            {{/resume.basics.phone}}
+            {{#resume.basics.email}}
             <div class="contact-item email">
               <div class="icon pull-left text-center"><span class="fas fa-envelope fa-fw"></span></div>
-              <div class="title only pull-right"><a href="mailto:{{basics.email}}" target="_blank">{{basics.email}}</a></div>
+              <div class="title only pull-right"><a href="mailto:{{resume.basics.email}}" target="_blank">{{resume.basics.email}}</a></div>
             </div>
-            {{/basics.email}}
-            {{#basics.url}}
+            {{/resume.basics.email}}
+            {{#resume.basics.url}}
             <div class="contact-item url">
               <div class="icon pull-left text-center"><span class="fas fa-globe fa-fw"></span></div>
-              <div class="title only pull-right"><a href="{{basics.url}}" target="_blank">{{basics.url}}</a></div>
+              <div class="title only pull-right"><a href="{{resume.basics.url}}" target="_blank">{{resume.basics.url}}</a></div>
             </div>
-            {{/basics.url}}
-            {{#basics.profiles}}
+            {{/resume.basics.url}}
+            {{#resume.basics.profiles}}
             <div class="contact-item profile">
               <div class="icon pull-left text-center"><span class="{{iconClass}} fa-fw"></span></div>
               <div class="title pull-right">{{text}}</div>
               <div class="description pull-right"><a href="{{url}}" target="_blank">{{#username}}{{username}}{{/username}}{{^username}}{{url}}{{/username}}</a></div>
             </div>
-            {{/basics.profiles}}
-            {{#basics.links}}
+            {{/resume.basics.profiles}}
+            {{#resume.basics.links}}
             <div class="contact-item link">
               <div class="icon pull-left text-center"><span class="{{iconClass}} fa-fw"></span></div>
               <div class="title only pull-right"><a href="{{url}}" target="_blank">{{text}}</a></div>
             </div>
-            {{/basics.links}}
+            {{/resume.basics.links}}
 
-            {{#basics.translationsBool}}
+            {{#resume.basics.translationsBool}}
             <div class="contact-item translations">
               <div class="icon pull-left text-center"><span class="fa fa-language fa-fw"></span></div>
               <div class="title only pull-right">
-                {{#basics.translations}}
+                {{#resume.basics.translations}}
                 <a class="translation" aria-label="{{arialabel}}" title="{{arialabel}}" href="{{url}}" target="_blank">{{text}}</a>
-                {{/basics.translations}}
+                {{/resume.basics.translations}}
               </div>
             </div>
-            {{/basics.translationsBool}}
+            {{/resume.basics.translationsBool}}
           </div>
-          {{#educationBool}}
+          {{#resume.educationBool}}
           <!-- EDUCATION -->
           <div class="box education">
-            <h2><i class="fas fa-university ico"></i> {{titles.education}}</h2>
+            <h2><i class="fas fa-university ico"></i> {{resume.titles.education}}</h2>
             <ul id="education" class="clearfix">
-              {{#education}}
+              {{#resume.education}}
               <li>
                 <div class="year pull-left">{{dateText}}</div>
                 <div class="description pull-right">
@@ -245,15 +245,15 @@
                   {{/educationCourses}}
                 </div>
               </li>
-              {{/education}}
+              {{/resume.education}}
             </ul>
           </div>
-          {{/educationBool}}
-          {{#skillsBool}}
+          {{/resume.educationBool}}
+          {{#resume.skillsBool}}
           <!-- SKILLS -->
           <div class="box skills">
-            <h2><i class="fas fa-tasks ico"></i> {{titles.skills}}</h2>
-            {{#skills}}
+            <h2><i class="fas fa-tasks ico"></i> {{resume.titles.skills}}</h2>
+            {{#resume.skills}}
             <div class="skills clearfix">
               <div class="item-skills">
                   {{name}}
@@ -265,14 +265,14 @@
                 {{/keywords}}
               </div>
             </div>
-            {{/skills}}
+            {{/resume.skills}}
           </div>
-          {{/skillsBool}}
-          {{#publicationsBool}}
+          {{/resume.skillsBool}}
+          {{#resume.publicationsBool}}
           <!-- PUBLICATIONS -->
           <div class="box publications">
-            <h2><i class="fas fa-book ico"></i> {{titles.publications}}</h2>
-            {{#publications}}
+            <h2><i class="fas fa-book ico"></i> {{resume.titles.publications}}</h2>
+            {{#resume.publications}}
             <div class="publication panel panel-default">
               <div class="panel-heading">
                 <div class="name panel-title">{{name}}</div>
@@ -292,25 +292,25 @@
                 {{/summary}}
               </div>
             </div>
-            {{/publications}}
+            {{/resume.publications}}
           </div>
-          {{/publicationsBool}}
-          {{#languagesBool}}
+          {{/resume.publicationsBool}}
+          {{#resume.languagesBool}}
           <!-- LANGUAGES -->
           <div class="box languages">
-            <h2><i class="fas fa-language ico"></i> {{titles.languages}}</h2>
+            <h2><i class="fas fa-language ico"></i> {{resume.titles.languages}}</h2>
             <ul class="list-group">
-              {{#languages}}
+              {{#resume.languages}}
               <li class=" list-group-item">{{language}}<span class="skill badge pull-right">{{fluency}}</span></li>
-              {{/languages}}
+              {{/resume.languages}}
             </ul>
           </div>
-          {{/languagesBool}}
-          {{#interestsBool}}
+          {{/resume.languagesBool}}
+          {{#resume.interestsBool}}
           <!-- HOBBIES -->
           <div class="box hobbies">
-            <h2><i class="fas fa-heart ico"></i> {{titles.interests}}</h2>
-            {{#interests}}
+            <h2><i class="fas fa-heart ico"></i> {{resume.titles.interests}}</h2>
+            {{#resume.interests}}
             <div class="interests clearfix">
               <div class="item-interests">
                   {{name}}
@@ -321,13 +321,13 @@
                 {{/keywords}}
               </div>
             </div>
-            {{/interests}}
+            {{/resume.interests}}
           </div>
-          {{/interestsBool}}
-          {{#referencesBool}}
+          {{/resume.interestsBool}}
+          {{#resume.referencesBool}}
           <div class="box references">
-            <h2><i class= "fas fa-check-square ico"></i> {{titles.references}}</h2>
-            {{#references}}
+            <h2><i class= "fas fa-check-square ico"></i> {{resume.titles.references}}</h2>
+            {{#resume.references}}
             <blockquote>
               <div>{{{reference}}}</div>
               <footer>
@@ -335,11 +335,11 @@
                 {{^url}}{{name}}{{/url}}
               </footer>
             </blockquote><br/>
-            {{/references}}
+            {{/resume.references}}
           </div>
-          {{/referencesBool}}
+          {{/resume.referencesBool}}
         </div>
       </div>
     </div>
   </body>
-</html>
+</html>`

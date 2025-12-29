@@ -1,7 +1,12 @@
-const fs = require('fs');
+import styleCSS from './style.js';
+import printCSS from './print.js';
+import theme from './resume.template.js';
+
+
 const gravatar = require('gravatar');
-const Mustache = require('mustache');
+const Handlebars = require('handlebars');
 const emojiFlags = require('emoji-flags');
+const fs = require('fs');
 
 const DEFAULT_LOCALE = 'en-US'
 const DEFAULT_LANG = 'en'
@@ -50,10 +55,10 @@ const allI18ns= {
 }
 
 
-function render(resumeObject) {
-    const locale = (resumeObject.meta && resumeObject.meta.locale) || DEFAULT_LOCALE;
+function render(resume) {
+    const locale = (resume.meta && resume.meta.locale) || DEFAULT_LOCALE;
     const lang = locale.split('-')[0] || DEFAULT_LANG;
-    resumeObject.lang = lang;
+    resume.lang = lang;
     const i18n = allI18ns[locale] || allI18ns[DEFAULT_LOCALE];
 
     function plural(items, name) {
@@ -126,22 +131,22 @@ function render(resumeObject) {
     }
 
     //all titles for i18n
-    resumeObject.titles = i18n.titles;
+    resume.titles = i18n.titles;
 
-    resumeObject.basics.capitalName = resumeObject.basics.name.toUpperCase();
+    resume.basics.capitalName = resume.basics.name.toUpperCase();
 
-    if(resumeObject.basics && resumeObject.basics.email) {
-        resumeObject.basics.gravatar = gravatar.url(resumeObject.basics.email, {
+    if(resume.basics && resume.basics.email) {
+        resume.basics.gravatar = gravatar.url(resume.basics.email, {
                         s: '200',
                         r: 'pg',
                         d: 'mm'
                     });
     }
-    if (resumeObject.basics.image || resumeObject.basics.gravatar) {
-        resumeObject.photo = resumeObject.basics.image ? resumeObject.basics.image : resumeObject.basics.gravatar;
+    if (resume.basics.image || resume.basics.gravatar) {
+        resume.photo = resume.basics.image ? resume.basics.image : resume.basics.gravatar;
     }
 
-    var profiles = [...resumeObject.basics.profiles];
+    var profiles = [...resume.basics.profiles];
 
     function emoji(country) {
         try {
@@ -227,11 +232,11 @@ function render(resumeObject) {
         p.iconClass  = iconClass
     });
 
-    resumeObject.basics.profiles = profiles.filter(p => !p.type);
-    resumeObject.basics.links = profiles.filter(p => p.type==='link');
-    resumeObject.basics.translations = profiles.filter(p => p.type==='translations');
+    resume.basics.profiles = profiles.filter(p => !p.type);
+    resume.basics.links = profiles.filter(p => p.type==='link');
+    resume.basics.translations = profiles.filter(p => p.type==='translations');
 
-    resumeObject.basics.translationsBool = isFirst(resumeObject.basics.translations)
+    resume.basics.translationsBool = isFirst(resume.basics.translations)
 
     function formatSection(w) {
         if (w.startDate) {
@@ -242,22 +247,22 @@ function render(resumeObject) {
         w.boolHighlights = isFirst(w.highlights)
     }
 
-    if (resumeObject.work && resumeObject.work.length) {
-        resumeObject.workBool = true;
-        resumeObject.work.forEach(w => formatSection(w));
+    if (resume.work && resume.work.length) {
+        resume.workBool = true;
+        resume.work.forEach(w => formatSection(w));
     }
 
-    if (resumeObject.volunteer && resumeObject.volunteer.length) {
-        resumeObject.volunteerBool = true;
-        resumeObject.volunteer.forEach(w => formatSection(w));
+    if (resume.volunteer && resume.volunteer.length) {
+        resume.volunteerBool = true;
+        resume.volunteer.forEach(w => formatSection(w));
     }
 
 
-    resumeObject.projectsBool = isFirst(resumeObject.projects , 'name')
+    resume.projectsBool = isFirst(resume.projects , 'name')
 
-    if (isFirst(resumeObject.education , 'institution')) {
-        resumeObject.educationBool = true;
-        resumeObject.education.forEach(e => {
+    if (isFirst(resume.education , 'institution')) {
+        resume.educationBool = true;
+        resume.education.forEach(e => {
             formatSection(e);
             e.educationDetail = [e.area, e.studyType].filter(Boolean).join(', ');
             e.educationCourses = isFirst(e.courses)
@@ -267,29 +272,32 @@ function render(resumeObject) {
         });
     }
 
-    if (isFirst(resumeObject.awards , 'title')) {
-        resumeObject.awardsBool = true;
-        resumeObject.awards.forEach(a => {
+    if (isFirst(resume.awards , 'title')) {
+        resume.awardsBool = true;
+        resume.awards.forEach(a => {
             a.dateText = formatDate(a.date)
         });
     }
 
-    if (isFirst(resumeObject.publications , 'name')) {
-        resumeObject.publicationsBool = true;
-        resumeObject.publications.forEach(p => {
+    if (isFirst(resume.publications , 'name')) {
+        resume.publicationsBool = true;
+        resume.publications.forEach(p => {
             p.dateText = formatDateDMY(p.releaseDate)
         });
     }
 
-    resumeObject.skillsBool = isFirst(resumeObject.skills , 'name')
-    resumeObject.interestsBool = isFirst(resumeObject.interests, 'name')
-    resumeObject.languagesBool = isFirst(resumeObject.languages, 'language')
-    resumeObject.referencesBool = isFirst(resumeObject.references, 'name')
+    resume.skillsBool = isFirst(resume.skills , 'name')
+    resume.interestsBool = isFirst(resume.interests, 'name')
+    resume.languagesBool = isFirst(resume.languages, 'language')
+    resume.referencesBool = isFirst(resume.references, 'name')
 
-    resumeObject.css = fs.readFileSync(__dirname + "/style.css", "utf-8");
-    resumeObject.printcss = fs.readFileSync(__dirname + "/print.css", "utf-8");
-    var theme = fs.readFileSync(__dirname + '/resume.template', 'utf8');
-    return Mustache.render(theme, resumeObject);
+    resume.css = styleCSS;
+    resume.printcss = printCSS;
+    return Handlebars.compile(theme)({
+      css: styleCSS,
+      printcss: printCSS,
+      resume: resume
+    });
 }
 
 

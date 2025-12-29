@@ -6,7 +6,6 @@ import theme from './resume.template.js';
 const gravatar = require('gravatar');
 const Handlebars = require('handlebars');
 const emojiFlags = require('emoji-flags');
-const fs = require('fs');
 
 const DEFAULT_LOCALE = 'en-US'
 const DEFAULT_LANG = 'en'
